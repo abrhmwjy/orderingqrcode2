@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --color-navy-950: #0f1229;
+  --color-navy-900: #1a1f4a;
+  --color-navy-800: #252b5c;
+  --color-navy-700: #2f3670;
+  --color-navy-600: #3d4585;
+  --color-navy-100: #e8eaf4;
+  --color-navy-50: #f4f5fb;
+  --color-cream: #faf9f7;
+  --color-sand: #f3efe8;
+  --color-accent: #c45c26;
+  --color-accent-soft: #f4e4d8;
+  --color-mint: #1fad6b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-cream);
+  color: var(--color-navy-950);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-navy-800) 18%, white);
+  color: var(--color-navy-950);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(37, 43, 92, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.hero-fade {
+  background:
+    radial-gradient(ellipse 70% 80% at 15% 40%, rgba(255, 255, 255, 0.95) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(244, 228, 216, 0.55) 0%, transparent 50%),
+    linear-gradient(105deg, rgba(250, 249, 247, 0.98) 0%, rgba(250, 249, 247, 0.88) 38%, rgba(250, 249, 247, 0.2) 62%, transparent 78%);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft grid reveal when menu category changes — no layout thrash */
+@keyframes menu-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-grid-enter {
+  animation: menu-fade-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(31, 173, 107, 0.22); }
+  70% { box-shadow: 0 0 0 10px rgba(31, 173, 107, 0); }
+}
+
+.pulse-chat {
+  animation: pulse-soft 3.2s ease-out infinite;
+}
+
+input, textarea, button, select {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .menu-grid-enter,
+  .pulse-chat {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
